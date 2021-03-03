@@ -40,10 +40,11 @@ In order to program the device, you will need:
 ADD FIGURE OF HOW TO CONNECT BOARD TO COMPUTER/POWER
 
 ## <a name="Schematics"></a> Schematics, board layouts, and pinout
-
-LINK TO SCHEMATIC PDF
-LINK TO BOARD LAYOUT PDF
-IMAGE OF PINOUT ON BOARD LAYOUT
+|              | Rigid Board | Flex Board |
+| ------------ | ----------- | ---------- |
+| Schematic    | [Rigid Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/v4-2%20-%20Rigid/schematic.pdf) | [Flex Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/v4-2%20-%20Flex/schematic.pdf) |
+| Board Layout | [Rigid Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/v4-2%20-%20Rigid/layout.pdf)    | [Flex Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/v4-2%20-%20Flex/layout.pdf) |
+| Pinout       | no picture yet | no picture yet |
 
 ## <a name="CustomConfs"></a> Custom configurations and how to change them.
 
@@ -65,6 +66,14 @@ Solder bridges have been added onto the board for the user to easily switch conf
 | ENLV        | Disables Low Voltage LDO    | Enables Low Voltage LDO                     |
 | PWRSRC      | Powers nRF52832 from HV LDO | Powers nRF52832 direct from Storage Element |
   * **Note:** R1-R6 should be removed if CFG[2:0] is not {0,0,0}, as stated in the [AEM10941 datasheet](https://e-peas.com/wp-content/uploads/2020/04/DS_AEM10941.pdf#section.8)
+
+Flex Configuration Bridges:
+
+
+
+| Flex Configuration Bridges: | Rigid Configuration Bridges: |
+| --------------------------- | ---------------------------- |
+| ![Flex Configuration Bridges](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Images/Flex%20Configuration%20Bridges.png) | ![Rigid Configuration Bridges](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Images/Rigid%20Configuration%20Bridges.png) |
 
 ## <a name="PowerSavers"></a> Power saving tips
 
