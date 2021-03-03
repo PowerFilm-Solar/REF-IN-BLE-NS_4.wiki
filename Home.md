@@ -44,7 +44,7 @@ In order to program the device, you will need:
 | ------------ | ----------- | ---------- |
 | Schematic    | [Rigid Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/v4-2%20-%20Rigid/schematic.pdf) | [Flex Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/v4-2%20-%20Flex/schematic.pdf) |
 | Board Layout | [Rigid Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/v4-2%20-%20Rigid/layout.pdf)    | [Flex Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/v4-2%20-%20Flex/layout.pdf) |
-| Pinout       | **_no picture yet_** | **_no picture yet_** |
+| Pinout       | ![](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Images/REF-IN-BLE-NS%20Rigid%20Pinout.png) | **_no picture yet_** |
 
 ## <a name="CustomConfs"></a> Custom configurations and how to change them.
 
