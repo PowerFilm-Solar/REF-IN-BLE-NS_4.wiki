@@ -68,3 +68,19 @@ Solder bridges have been added onto the board for the user to easily switch conf
 
 ## <a name="PowerSavers"></a> Power saving tips
 
+Nordic has a many guides to reducing the power used by the nRF52832. Here's two of them:
+* [Optimizing Power on nRF52 Designs](https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/optimizing-power-on-nrf52-designs)
+* [nRF51 Current Consumption Guide](https://devzone.nordicsemi.com/nordic/short-range-guides/b/hardware-and-layout/posts/nrf51-current-consumption-guide)  
+  * **Note:** This article was wrote for nRF51, not nRF52, designs. However most of the information is still relevant
+
+All of the PF Examples have these modifications:
+  * DCDC Converter is enabled 
+  * Minimum and maximum connection interval are increased
+  * MTU is decreased
+  * Intervals in which LEDs are on are reduced to blinks
+  * Advertising interval is increased
+  * FIRST_CONN_PARAMS_UPDATE_DELAY is set to 200 ms. Reduces amount of time radio is set to a low connection interval.
+  * Connection supervisory time-out is increased 
+  * TX power is reduced to -12dB
+
+All of these changes allow our example applications to consume a low 12 uA of current on average while being able to connect to other devices.
