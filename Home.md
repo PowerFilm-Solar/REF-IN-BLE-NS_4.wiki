@@ -1,6 +1,6 @@
 # Welcome to the REF-IN-BLE-NS_4 wiki!
 
-Here's a few guides on how to get started using the REF-IN-BLE-NS 4
+Here's a few guides on how to get started using the REF-IN-BLE-NS 4 ** Maybe have this link to the powerfilm product page once it's launched **
 * [Setting up the programming environment and flashing](#SettingUp)
 * [Schematics, board layouts, and pinout](#Schematics)
 * [Custom configuration how to](#CustomConfs)
