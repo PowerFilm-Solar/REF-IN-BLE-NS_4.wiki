@@ -1,12 +1,12 @@
 # Welcome to the REF-IN-BLE-NS_4 wiki!
 
-Here's a few guides on how to get started using the REF-IN-BLE-NS 4 ** Maybe have this link to the powerfilm product page once it's launched **
+Here's a few guides on how to get started using the REF-IN-BLE-NS 4 **_Maybe have this link to the powerfilm product page once it's launched_**
 * [Setting up the programming environment and flashing](#SettingUp)
 * [Schematics, board layouts, and pinout](#Schematics)
 * [Custom configuration how to](#CustomConfs)
 * [Power saving tips](#PowerSavers)
 
-### Examples:
+### Examples: _These will link to the examples once they are tested, working, and all merged into one repository_
 * PF_ble_app_blinky
 * PF_ble_app_blinky_w_buttonless_dfu
 * PF_ble_app_hrs
@@ -37,14 +37,14 @@ In order to program the device, you will need:
   3. In SEGGER, click the "Build->Build and Run" button to program the device
   4. Disconnect the battery and tag connect from the REF-IN-BLE-NS and it will run the blinky app! Connect to it with the [NRF Connect desktop application](https://www.nordicsemi.com/Software-and-tools/Development-Tools/nRF-Connect-for-desktop) or use the nRF Blinky phone app to interact with the firmware
 
-ADD FIGURE OF HOW TO CONNECT BOARD TO COMPUTER/POWER
+**_ADD FIGURE OF HOW TO CONNECT BOARD TO COMPUTER/POWER_**
 
 ## <a name="Schematics"></a> Schematics, board layouts, and pinout
 |              | Rigid Board | Flex Board |
 | ------------ | ----------- | ---------- |
 | Schematic    | [Rigid Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/v4-2%20-%20Rigid/schematic.pdf) | [Flex Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/v4-2%20-%20Flex/schematic.pdf) |
 | Board Layout | [Rigid Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/v4-2%20-%20Rigid/layout.pdf)    | [Flex Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/v4-2%20-%20Flex/layout.pdf) |
-| Pinout       | no picture yet | no picture yet |
+| Pinout       | **_no picture yet_** | **_no picture yet_** |
 
 ## <a name="CustomConfs"></a> Custom configurations and how to change them.
 
