@@ -10,7 +10,7 @@ Many changes have been made to Nordic's example applications in order to for the
 | `#define NRF_LOG_ENABLED 0`                                  | Disables the log, reducing power usage by 5uA on average     |
 | `#define PM_FLASH_BUFFERS 1`                                 | Reduces the amount of ram used to the minimum amount         |
 
-### PF_ble_app_blinky
+### <a name="PF_ble_app_blinky"></a>PF_ble_app_blinky
 
 In addition to the above, the following changes have been made to ble_app_blinky:
 
@@ -20,13 +20,13 @@ In addition to the above, the following changes have been made to ble_app_blinky
 
 _Add info about power consumption in advertising and connected states_
 
-### PF_ble_app_beacon
+### <a name="PF_ble_app_beacon"></a>PF_ble_app_beacon
 
 There are no extra modifications besides the ones noted above. The beacon does not have a connection interval because it can not be connected to. The beacon can enter the bootloader's DFU mode by default.
 
 _Add info about power consumption in advertising state_
 
-### PF_ble_app_hrs
+### <a name="PF_ble_app_hrs"></a>PF_ble_app_hrs
 
 In addition to the above, the following changes have been made to ble_app_hrs:
 
