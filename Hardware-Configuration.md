@@ -1,0 +1,54 @@
+The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10941, the LDO bypass circuit, and the Nordic nRF52832. Most of the changes the user would make to the hardware are to the E-peas configuration. The default configurations of each chip are stated here, along with their datasheets (if applicable):
+
+#### [E-peas AEM10941](https://e-peas.com/wp-content/uploads/2020/04/DS_AEM10941.pdf)
+
+* Low power solar energy harvester. Uses power point tracking to maximize power output of the solar cell. Stores energy into the attached energy storage component.
+* CFG[0:2] are all tied to ground, allowing for custom threshold voltages on the energy storage component.
+
+* R1-R4 are populated so V_OVDIS = **CHECK VOLTAGE**, V_CHRDY = **CHECK VOLTAGE**, and V_OVCH = **CHECK VOLTAGE**. V_OVDIS and V_OVCH correspond to the minimum and maximum operating voltages of the nRF52832.
+* ENLV and ENHV are both held low, disabling HVOUT and LVOUT.
+* R5 and R6 are populated to allow the custom configuration to work properly.
+
+#### LDO Bypass Circuit _Maybe add a link to the picture of the schematic?_
+
+* Allows for direct powering of nRF52832 instead of through somewhat lossy LDOs
+* Applications run for 80% longer vs. using HVOUT on AEM10941
+* Uses STAT[0] from AEM10941 to enable output from storage component, meaning output is enabled once the storage component reaches V_CHRDY.
+* Made up of only 3 components: one n-channel MOSFET, one p-channel MOSFET, and one resistor.
+
+#### [Nordic nRF52832](https://infocenter.nordicsemi.com/pdf/nRF52832_PS_v1.4.pdf)
+
+* Low power BLE device with built in ARM Cortex M4 CPU
+* Attached LED _(PIN #)_ and button _(PIN #)_, along with additional I/O breakouts _(# on rigid design, # on flex design)_
+* DCDC converter for 40% power usage reduction
+* Meandering antenna for small board footprint
+* _Anything else?_
+
+## Changing the default configuration (Rigid board only)
+
+The rigid board design comes with many solder bridges that the user can change in order to disable or enable features of the AEM10941. The way to change these features are outlined here:
+
+* CFG[0:2]: Switching the solder bridges on these will allow the user to use one of the predefined configurations found in the AEM10941 datasheet. It is recommended to remove R1-R6, enable HVOUT, and change PWRSRC to 0 before switching to a predefined configuration. Failure to do so could result in exceeding the maximum operating voltage on the nRF52832.
+* ENHV and ENLV: Outputs power from the internal LDOs in the AEM10941.
+* PWRSRC: Selects the power source. Uses either the LDO bypass circuit (direct energy storage connection) or HVOUT (AEM10941 LDO output)
+* R1-R4: Used to set V_OVDIS, V_CHRDY, and V_OVCH. It is recommended to keep V_OVDIS to 2.2 V and V_OVCH to 3.7 V. V_CHRDY can be set anywhere between these, but keep in mind that the initial boot of the nRF52832 uses a good portion of current.
+* R5-R6: Used to set a custom output voltage on HVOUT in the custom configuration mode. Remove these if not using the custom configuration mode.
+* ENBAL: Should be bridged if not using a capacitor which requires balancing. This ties balance to ground, required by the AEM10941 when not in use.
+
+## Links to schematics and layouts:
+
+_links to schematics and layouts pdfs will be added once uploaded and finalized_
+
+#### Wiki Links:
+
+- Getting started
+- Power saving tips
+- Hardware configuration
+- Software configuration
+  - Changes to Nordic's example applications
+    - PF_ble_app_blinky
+    - PF_ble_app_beacon
+    - PF_ble_app_hrs
+  - The bootloader
+    - Performing an OTA DFU
+    - Changes in PF_secure_bootloader
