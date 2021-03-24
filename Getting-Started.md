@@ -1,0 +1,44 @@
+# Getting Started
+
+This guide will teach you how to install the programming environment, J-Link drivers, and the nRF5 SDK, along with how to flash a program onto the REF-IN-BLE-NS board.
+
+What you will need:
+
+- A computer with a modern operating system. This guide targets Windows users, but there are plenty of other guides for Mac and Linux users.
+- A [6 pin tag connect](https://www.tag-connect.com/product/tc2030-ctx-nl-6-pin-no-legs-cable-with-10-pin-micro-connector-for-cortex-processors)
+- A J-Link programmer. We recommend purchasing the [PCA10040 development board](https://docs.zephyrproject.org/1.13.0/boards/arm/nrf52_pca10040/doc/nrf52_pca10040.html) as it has a built in J-Link programmer and it is very useful to debug firmware before flashing it to the REF-IN-BLE-NS
+- An external power supply between 2.5 and 3.7 volts. Two double A batteries, a coin cell, or a DC power supply will all work. Just use whatever is accessible.
+
+#### Setting up the programming environment
+
+1. Download and install [SEGGER Embedded Studio (SES)](https://www.segger.com/downloads/embedded-studio). SEGGER Embedded Studio is free to use if it is being used to develop firmware for Nordic ICs
+2. Download and install the [J-Link Software](https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack)
+3. Download the [nRF5 SDK](https://www.nordicsemi.com/Software-and-tools/Software/nRF5-SDK/Download#infotabs), being sure to download version 17.0.2 and that SoftDevice S132 is selected
+4. Extract the SDK to the C: Drive. The C: Drive is recommended because file names will approach the Window's path character limit if placed elsewhere
+5. Copy the "PF_Firmware_Examples" folder from this repository into the %SDK_LOCATION%/examples folder. This will allow you to build and flash the examples provided by PowerFilm
+   * **Note:** Placing PF_Firmware_Examples in a folder besides the %SDK_LOCATION%/examples folder will cause linking issues when attempting to compile projects
+
+#### Flashing the PF_ble_app_blinky example firmware to the REF-IN-BLE-NS
+
+1. Navigate to %SDK_LOCATION%/examples/PF_Firmware_Examples/PF_ble_app_blinky/pca10040/s132/ses and open ble_app_blinky_pca10040_s132. This should open a project in SEGGER Studio
+2. Connect the J-Link to the computer and the tag connect to the REF-IN-BLE-NS and connect the 2.5 to 3.7 Volt external power supply to the battery and ground terminals (See figure below)
+3. In SEGGER, click the "Build->Build and Run" button to program the device
+4. Disconnect the battery and tag connect from the REF-IN-BLE-NS and put it into an area with light shining on it. If everything went proper the onboard LED should be blinking every 3 seconds. Connect to it with the [NRF Connect desktop application](https://www.nordicsemi.com/Software-and-tools/Development-Tools/nRF-Connect-for-desktop) or use the nRF Blinky phone app to interact with the firmware
+
+# Add figure of how to connect REF-IN-BLE-NS here
+
+Congratulations! You have flashed your first firmware to the REF-IN-BLE-NS! For advanced flashing instructions, follow [this link to the bootloader section of the wiki.](#bootloader)
+
+#### Wiki Links:
+
+- Getting started
+- Power saving tips
+- Hardware configuration
+- Software configuration
+  - Changes to Nordic's example applications
+    - PF_ble_app_blinky
+    - PF_ble_app_beacon
+    - PF_ble_app_hrs
+  - The bootloader
+    - Performing an OTA DFU
+    - Changes in PF_secure_bootloader
