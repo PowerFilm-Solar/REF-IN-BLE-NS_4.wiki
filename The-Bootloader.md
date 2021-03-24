@@ -2,7 +2,7 @@ PF_secure_bootloader allows for a user to update the application running on the 
 
 #### <a name="Performing"></a>Performing an OTA DFU
 
-We recommend using the nRF Connect desktop application when performing an OTA DFU. Other programs, namely nrfutil, do not perform a connection parameter update request to the device being updated. This causes the average current consumed by the nRF52832 to be much higher than what the LL200-2.4-37 can provide.
+We recommend using the nRF Connect desktop application when performing an OTA DFU. Other programs, namely nrfutil, do not perform a connection parameter update request when the device is connected. This causes the average current consumed by the nRF52832 to be much higher than what the LL200-2.4-37 can provide.
 
 Simply scan and connect to the device, then click on the perform OTA DFU button. Select the package to send over and watch as the package is transmitted over.
 
