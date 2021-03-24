@@ -1,5 +1,3 @@
-# Getting Started
-
 This guide will teach you how to install the programming environment, J-Link drivers, and the nRF5 SDK, along with how to flash a program onto the REF-IN-BLE-NS board.
 
 What you will need:
