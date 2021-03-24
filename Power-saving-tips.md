@@ -1,5 +1,3 @@
-# Power saving tips
-
 In order to reliably run the nRF52832 at the lowest rated light level changes to hardware and software must be made to reduce the power usage. The changes made by PowerFilm to Nordic's provided examples are outlined in this section, along with tips to reduce power usage in other projects.
 
 ### Hardware 
