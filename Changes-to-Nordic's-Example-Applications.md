@@ -18,13 +18,13 @@ In addition to the above, the following changes have been made to ble_app_blinky
 - Buttonless DFU service to enter the bootloader's DFU mode without physical contact with the board
 - PF_ble_app_blinky was built on top of the buttonless DFU service template, so it will differ more from Nordic's ble_app_blinky example, however the functionality and fundamental design is the same.
 
-_Add info about power consumption in advertising and connected states_
+The modifications to PF_ble_app_blinky allow the application to run at an average of 14.36 uA at 2.5 V, or 35.9 uW, while advertising. While connected, it uses an average of 8.7 uA at 2.5 V, or 22 uW.
 
 ### <a name="PF_ble_app_beacon"></a>PF_ble_app_beacon
 
 There are no extra modifications besides the ones noted above. The beacon does not have a connection interval because it can not be connected to. The beacon can enter the bootloader's DFU mode by default.
 
-_Add info about power consumption in advertising state_
+The modifications to PF_ble_app_beacon allow the application to run at an average of 12.7 uA at 2.5 V, effectively using 31.8 uW of power.
 
 ### <a name="PF_ble_app_hrs"></a>PF_ble_app_hrs
 
@@ -33,7 +33,7 @@ In addition to the above, the following changes have been made to ble_app_hrs:
 - App timer intervals are increased
 - TX power is set using the last function in advertising init, due to the use of the soft device
 
-_Add info about power consumption in advertising and connected state_
+The modifications to PF_ble_app_hrs allow the application to run at an average of 14.54 uA at 2.5 V, or 36.35 uW, while advertising. While connected, it uses an average of 9.2 uA at 2.5 V, or 23 uW.
 
 #### Wiki Links:
 
