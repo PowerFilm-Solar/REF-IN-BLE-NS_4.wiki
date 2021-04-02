@@ -3,7 +3,7 @@ Many changes have been made to Nordic's example applications in order to for the
 | Change to code                                               | Benefit                                                      |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | `#define APP_ADV_INTERVAL 1600 `                             | Sets the advertising interval to 2000 ms. Reduces the amount of time the radio is powered on while advertising. |
-| `#define MIN_CONN_INTERVAL 800`, `#define MAX_CONN_INTERVAL 1600` | Sets the minimum and maximum connection intervals to 1000 and 2000 ms respectively. Reduces the amount of time the radio is powered on while connected to another device. |
+| `#define MIN_CONN_INTERVAL 500`, `#define MAX_CONN_INTERVAL 1600` | Sets the minimum and maximum connection intervals to 500 and 2000 ms respectively. Reduces the amount of time the radio is powered on while connected to another device. |
 | `#define FIRST_CONN_PARAMS_UPDATE_DELAY 75`, `#define NEXT_CONN_PARAMS_UPDATE_DELAY 500`, `#define MAX_CONN_PARAMS_UPDATE_COUNT 10` | Allows the device to quickly change the connection parameters (Connection interval, slave latency, and connection supervisory timeout) if the host device allows for it. |
 | `#define TX_POWER_LEVEL (-12)`                               | Reduces the transmit power of the radio                      |
 | `sd_power_dcdc_mode_set(NRF_POWER_DCDC_ENABLE);`             | Enables the DCDC converter, reducing power usage by up to 40% |
@@ -32,6 +32,8 @@ In addition to the above, the following changes have been made to ble_app_hrs:
 
 - App timer intervals are increased
 - TX power is set using the last function in advertising init, due to the use of the soft device
+- Disabled the peer manager due to it taking too much power to boot
+- Added `case BLE_GATTS_EVT_SYS_ATTR_MISSING:` to ble_evt_handler function. Needed after removing peer manager.
 
 The modifications to PF_ble_app_hrs allow the application to run at an average of 14.54 uA at 2.5 V, or 36.35 uW, while advertising. While connected, it uses an average of 9.2 uA at 2.5 V, or 23 uW.
 
