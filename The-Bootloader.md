@@ -27,6 +27,25 @@ To create a DFU package that can be transmitted:
 2. Copy your private key to the same temporary folder
 3. Run the command ` nrfutil.exe pkg generate --hw-version 52 --sd-req 0x101 --application-version 0xff --application APP_NAME.hex --key-file ../priv.pem APP_NAME.zip` 
 
+#### <a name="Segger"></a>Flashing combined bootloader and application with SEGGER
+
+When testing applications, it is often required to have the bootloader installed alongside the application. For example, PowerFilm's blinky application (which was built on top of the buttonless service template) will crash if the bootloader is not installed. The easiest way to test your applications which require the bootloader is to set some build options in SEGGER. This section goes over how to add the proper build options and what each option does.
+
+1. Open the PF_secure_bootloader example in SEGGER studio.
+2. Click on "Project->Options" and then select "Common" from the drop down menu next to the search bar
+3. Inside of "User Build Step" add the following command to "Post-Build Command": `cp $(ProjectDir)/$(OutDir)/$(ProjectName).hex" "../../../Hex Files"`
+   - This creates a copy of the bootloader hex files that can be used by SEGGER
+4. Clean and rebuild PF_secure_bootloader and then exit
+5. Open the application you want to add the build options to.
+6. Click on "Project->Build Configurations..." and add a public configuration called "Release with Bootloader" and a private configuration called "Bootloader"
+7. Click the arrow next to "Release with bootloader" and make sure "Bootloader" is checked
+8. Close the build configurations window and go into "Project->Options"
+9. Select the "Bootloader" configuration from the drop down menu and then go into "User Build Step"
+10. Add the following command to "Post-Build Command": `nrfutil settings generate --family NRF52 --application "$(ProjectDir)/$(OutDir)/$(ProjectName).hex" --application-version 0 --bootloader-version 0 --bl-settings-version 1  "$(ProjectDir)/$(OutDir)/SETTINGS.hex"`
+11. Under the "Loader" loader section, add the following file to "Additional Load File[1]": `$(ProjectDir)/Output/Release/Exe/SETTINGS.hex` and add the following file to "Additional Load File[2]": `"$(ProjectDir)/../Hex Files/PF_secure_bootloader.hex"`
+12. Close the project options window and switch the build configuration to "Release with Bootloader"
+13. Clean and then "Build and run". Your device should now have a bootloader alongside your application!
+
 #### <a name="Performing"></a>Performing an OTA DFU
 
 We recommend using the nRF Connect desktop application when performing an OTA DFU. Other programs, namely nrfutil, do not perform a connection parameter update request when the device is connected. This causes the average current consumed by the nRF52832 to be much higher than what the LL200-2.4-37 can provide.
