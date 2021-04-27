@@ -3,8 +3,8 @@ Many changes have been made to Nordic's example applications in order to for the
 | Change to code                                               | Benefit                                                      |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | `#define APP_ADV_INTERVAL 1600 `                             | Sets the advertising interval to 2000 ms. Reduces the amount of time the radio is powered on while advertising. |
-| `#define MIN_CONN_INTERVAL 500`, `#define MAX_CONN_INTERVAL 1600` | Sets the minimum and maximum connection intervals to 500 and 2000 ms respectively. Reduces the amount of time the radio is powered on while connected to another device. |
-| `#define FIRST_CONN_PARAMS_UPDATE_DELAY 75`, `#define NEXT_CONN_PARAMS_UPDATE_DELAY 500`, `#define MAX_CONN_PARAMS_UPDATE_COUNT 10` | Allows the device to quickly change the connection parameters (Connection interval, slave latency, and connection supervisory timeout) if the host device allows for it. |
+| `#define MIN_CONN_INTERVAL 1000`, `#define MAX_CONN_INTERVAL 2000` | Sets the minimum and maximum connection intervals to 1000 and 2000 ms respectively. Reduces the amount of time the radio is powered on while connected to another device. |
+| `#define FIRST_CONN_PARAMS_UPDATE_DELAY 500`, `#define NEXT_CONN_PARAMS_UPDATE_DELAY 500`, `#define MAX_CONN_PARAMS_UPDATE_COUNT 10` | Allows the device to quickly change the connection parameters (Connection interval, slave latency, and connection supervisory timeout) if the host device allows for it. |
 | `#define TX_POWER_LEVEL (-12)`                               | Reduces the transmit power of the radio                      |
 | `sd_power_dcdc_mode_set(NRF_POWER_DCDC_ENABLE);`             | Enables the DCDC converter, reducing power usage by up to 40% |
 | `#define NRF_LOG_ENABLED 0`                                  | Disables the log, reducing power usage by 5uA on average     |
@@ -22,14 +22,18 @@ The modifications to PF_ble_app_blinky allow the application to run at an averag
 
 ### <a name="PF_ble_app_beacon"></a>PF_ble_app_beacon
 
-There are no extra modifications besides the ones noted above. The beacon does not have a connection interval because it can not be connected to. The beacon can enter the bootloader's DFU mode by default.
+A very slightly modified bsp.c was added to the application folder along with a changed bsp_config.h in the config folder. The include order was changed on bsp.c to allow the modified bsp_config.h to have precedence over the once located in components/libraries/bsp.
 
 The modifications to PF_ble_app_beacon allow the application to run at an average of 12.7 uA at 2.5 V, effectively using 31.8 uW of power.
 
 ### <a name="PF_ble_app_hrs"></a>PF_ble_app_hrs
 
-In addition to the above, the following changes have been made to ble_app_hrs:
+- Known bug: The firmware will not request a connection parameter update from the central device. A temporary fix is manually setting the connection parameters on the central device before connecting to the firmware.
 
+In addition to the above, the following changes have been made to PF_ble_app_hrs:
+
+- Similar to the beacon app, a modified bsp.c and bsp_config.h are added to the application.
+- The LED blinks to indicate if it is advertising or connected. It will blink once every three seconds to indicate advertising and blink twice every three seconds to indicate a connection.
 - App timer intervals are increased
 - TX power is set using the last function in advertising init, due to the use of the soft device
 - Disabled the peer manager due to it taking too much power to boot
