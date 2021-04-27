@@ -35,14 +35,35 @@ When testing applications, it is often required to have the bootloader installed
 2. Click on "Project->Options" and then select "Common" from the drop down menu next to the search bar
 3. Inside of "User Build Step" add the following command to "Post-Build Command": `cp $(ProjectDir)/$(OutDir)/$(ProjectName).hex" "../../../Hex Files"`
    - This creates a copy of the bootloader hex files that can be used by SEGGER
+
+<p align="center">
+   <img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Bootloader/Bootloader%20Segger%20Post%20Link%20BL.PNG"
+     alt="Bootloader Segger Post-link"
+     width= 700px />
+</p>
+
 4. Clean and rebuild PF_secure_bootloader and then exit
-5. Open the application you want to add the build options to.
+5. Open the application you are wanting to test with the bootloader.
 6. Click on "Project->Build Configurations..." and add a public configuration called "Release with Bootloader" and a private configuration called "Bootloader"
 7. Click the arrow next to "Release with bootloader" and make sure "Bootloader" is checked
 8. Close the build configurations window and go into "Project->Options"
 9. Select the "Bootloader" configuration from the drop down menu and then go into "User Build Step"
 10. Add the following command to "Post-Build Command": `nrfutil settings generate --family NRF52 --application "$(ProjectDir)/$(OutDir)/$(ProjectName).hex" --application-version 0 --bootloader-version 0 --bl-settings-version 1  "$(ProjectDir)/$(OutDir)/SETTINGS.hex"`
+
+<p align="center">
+   <img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Bootloader/Application%20Segger%20Post%20Build.PNG"
+     alt="Application Segger Post-Build"
+     width= 700px />
+</p>
+
 11. Under the "Loader" loader section, add the following file to "Additional Load File[1]": `$(ProjectDir)/Output/Release/Exe/SETTINGS.hex` and add the following file to "Additional Load File[2]": `"$(ProjectDir)/../Hex Files/PF_secure_bootloader.hex"`
+
+<p align="center">
+   <img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Bootloader/Application%20Segger%20Loader.PNG"
+     alt="Application Segger Loader"
+     width= 700px />
+</p>
+
 12. Close the project options window and switch the build configuration to "Release with Bootloader"
 13. Clean and then "Build and run". Your device should now have a bootloader alongside your application!
 
@@ -52,6 +73,10 @@ We recommend using the nRF Connect desktop application when performing an OTA DF
 
 Simply scan and connect to the device, wait for the device name to appear in connection window, then click on the perform OTA DFU button. Select the package to send over and watch as the package is transmitted over. Failure to wait for the device name appear will cause the DFU to fail every time.
 
+| Ready | Not Ready |
+| ----- | --------- |
+| <img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Bootloader/Ready.png" /> | <img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Bootloader/Too%20early.png" /> |
+
 If the error "Timed out while waiting for BLE_EVT_TX_COMPLETE" occur, or any other errors for that matter, find where the installation of NRF Connect is. On Windows it is located at C:\Users\\%USER%\AppData\Local\Programs\nrfconnect. Open the resources folder, then right click and edit the "app.asar" file. This is a large file so it will take a while to load in on slower computers. Use the find function to search for 'Timed out while waiting for BLE_EVT_TX_COMPLETE'. Once it's found, under that line should be the number 2000. Change it to 9000. This changes the timeout value and makes the DFU more reliable with longer connection intervals. Save the file, and the DFU process should timeout much less often. 
 
 Nordic has been told about this timeout issue, and hopefully in a future update they change it so the timeout period can be user configurable. Until then, this hacky solution should be enough to bandage the problem.
@@ -60,6 +85,8 @@ Nordic has been told about this timeout issue, and hopefully in a future update 
 
 Quite a few things are changed versus Nordic's provided secure_bootloader. The changes most beneficial to power usage are:
 
+- Modified crc32.c slow down large CRC checks. The CRC takes a large amount of power when processing sections of memory larger than 8kB. Delaying the CRC check and processing the the section of memory in chunks allows for the solar cell to restore the charge in the capacitors.
+- Validation is currently disabled in nrf_dfu_validation.c and nrf_bootloader.c. This currently takes too much power and will later be modified to reduce its average current consumption. 
 - Decreased MTU size
 - Increased advertising and connection intervals
 - Decrease connection parameter update interval
