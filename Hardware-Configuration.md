@@ -1,4 +1,4 @@
-The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10941, the LDO bypass circuit, and the Nordic nRF52832. Most of the changes the user would make to the hardware are to the E-peas configuration. The default configurations of each chip are stated here, along with their datasheets (if applicable):
+The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10941, the LDO bypass circuit, and the Nordic nRF52832. Most of the changes the user would make to the hardware are to the E-peas configuration. The default configurations of each chip are stated here, along with its datasheets (if applicable):
 
 #### [E-peas AEM10941](https://e-peas.com/wp-content/uploads/2020/04/DS_AEM10941.pdf)
 
@@ -9,12 +9,18 @@ The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10
 * ENLV and ENHV are both held low, disabling HVOUT and LVOUT.
 * R5 and R6 are populated to allow the custom configuration to work properly.
 
-#### LDO Bypass Circuit _Maybe add a link to the picture of the schematic?_
+#### LDO Bypass Circuit
 
 * Allows for direct powering of nRF52832 instead of through somewhat lossy LDOs
 * Applications run for 80% longer vs. using HVOUT on AEM10941
 * Uses STAT[0] from AEM10941 to enable output from storage component, meaning output is enabled once the storage component reaches V_CHRDY.
 * Made up of only 3 components: one n-channel MOSFET, one p-channel MOSFET, and one resistor.
+
+<p align="center">
+   <img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Hardware%20Configuration/LDO_Bypass_Circuit_Block.PNG"
+     alt="Programming wire diagram"
+     width= 500px />
+</p>
 
 #### [Nordic nRF52832](https://infocenter.nordicsemi.com/pdf/nRF52832_PS_v1.4.pdf)
 
@@ -37,7 +43,10 @@ The rigid board design comes with many solder bridges that the user can change i
 
 ## Links to schematics and layouts:
 
-_links to schematics and layouts pdfs will be added once uploaded and finalized_
+| Board Revision | Schematic | Layout |
+| -------------- | --------- | ------ |
+| Rigid          | [Rigid Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Rigid/schematic.pdf) | [Rigid Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Rigid/layout.pdf) |
+| Flex           | [Flex Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Flex/schematic.pdf) | [Flex Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Flex/layout.pdf) |
 
 #### Wiki Links:
 
