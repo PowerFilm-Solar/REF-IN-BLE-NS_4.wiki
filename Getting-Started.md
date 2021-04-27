@@ -7,14 +7,39 @@ What you will need:
 - A J-Link programmer. We recommend purchasing the [PCA10040 development board](https://docs.zephyrproject.org/1.13.0/boards/arm/nrf52_pca10040/doc/nrf52_pca10040.html) as it has a built in J-Link programmer and it is very useful to debug firmware before flashing it to the REF-IN-BLE-NS
 - An external power supply between 2.5 and 3.7 volts. Two double A batteries, a coin cell, or a DC power supply will all work. Just use whatever is accessible.
 
+#### Wiring the device to be programmed
+<p align="center">
+   <img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Getting%20Started/Real_Programming_Wire_Diagram.jpg"
+     alt="Programming wire diagram"
+     width= 500px />
+</p>
+<p align="center">
+   _Figure 1: A REF-IN-BLE-NS being programmed using a PCA10040 as a JLINK programmer and two AA batteries as a power source._
+</p>
+
+The REF-IN-BLE-NS requires an external power source when being programmed. This is because writing firmware takes more power than what the 2 220uF capacitors can provide. Wiring is straight forward. Simply wire the positive side of your external supply to the "BATT" terminal, connect the negative side of the supply to ground, and connect your tag connect to your preferred JTAG programmer. 
+<p align="center">
+<img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Getting%20Started/Programming_Wiring_Diagram.png"
+     alt="Programming wire diagram"
+     width= 500px />
+</p>
+
+#### Quick Installation
+
+1. Download and install the [J-Link Software](https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack)
+2. Download this repository and navigate to the folder "PF_Examples/Hex_files/Merged_Hex_Files/"
+3. Connect the REF-IN-BLE-NS with your chosen J-Link programmer to the computer. It should appear as a new drive in the file explorer.
+4. Drag the file "PF_ble_app_blinky_WITH_SDBL.hex" and drop it onto the new JLINK drive. This will reprogram the flash on the NRF chip.
+5. If the onboard LED is not blinking after a minute, disconnect the battery and cover the solar panel for one minute, then uncover the solar panel. This will reset the NRF chip.
+
 #### Setting up the programming environment
 
 1. Download and install [SEGGER Embedded Studio (SES)](https://www.segger.com/downloads/embedded-studio). SEGGER Embedded Studio is free to use if it is being used to develop firmware for Nordic ICs
 2. Download and install the [J-Link Software](https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack)
 3. Download the [nRF5 SDK](https://www.nordicsemi.com/Software-and-tools/Software/nRF5-SDK/Download#infotabs), being sure to download version 17.0.2 and that SoftDevice S132 is selected
-4. Extract the SDK to the C: Drive. The C: Drive is recommended because file names will approach the Window's path character limit if placed elsewhere
-5. Copy the "PF_Firmware_Examples" folder from this repository into the %SDK_LOCATION%/examples folder. This will allow you to build and flash the examples provided by PowerFilm
-   * **Note:** Placing PF_Firmware_Examples in a folder besides the %SDK_LOCATION%/examples folder will cause linking issues when attempting to compile projects
+4. Extract the SDK to the C: Drive. The C: Drive is recommended because file names can approach the Window's path character limit if placed elsewhere
+5. Copy the "PF_Examples" folder from this repository into the %SDK_LOCATION%/examples folder. This will allow you to build and flash the examples provided by PowerFilm
+   * **Note:** Placing PF_Examples in a folder besides the %SDK_LOCATION%/examples folder will cause linking issues when attempting to compile projects
 
 #### Flashing the PF_ble_app_blinky example firmware to the REF-IN-BLE-NS
 
