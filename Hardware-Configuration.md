@@ -5,7 +5,7 @@ The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10
 * Low power solar energy harvester. Uses power point tracking to maximize power output of the solar cell. Stores energy into the attached energy storage component.
 * CFG[0:2] are all tied to ground, allowing for custom threshold voltages on the energy storage component.
 
-* R1-R4 are populated so V_OVDIS = **CHECK VOLTAGE**, V_CHRDY = **CHECK VOLTAGE**, and V_OVCH = **CHECK VOLTAGE**. V_OVDIS and V_OVCH correspond to the minimum and maximum operating voltages of the nRF52832.
+* R1-R4 are populated so V_OVDIS = 2.15V, V_CHRDY = 3.28V, and V_OVCH = 3.68V. V_OVDIS and V_OVCH correspond to the minimum and maximum operating voltages of the nRF52832.
 * ENLV and ENHV are both held low, disabling HVOUT and LVOUT.
 * R5 and R6 are populated to allow the custom configuration to work properly.
 
@@ -19,7 +19,7 @@ The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10
 #### [Nordic nRF52832](https://infocenter.nordicsemi.com/pdf/nRF52832_PS_v1.4.pdf)
 
 * Low power BLE device with built in ARM Cortex M4 CPU
-* Attached LED _(PIN #)_ and button _(PIN #)_, along with additional I/O breakouts _(# on rigid design, # on flex design)_
+* Attached LED (PIN17) and button (PIN13), along with additional I/O breakouts (14 on rigid design, 4 on flex design)
 * DCDC converter for 40% power usage reduction
 * Meandering antenna for small board footprint
 * _Anything else?_
