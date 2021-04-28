@@ -28,7 +28,7 @@ The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10
 * Attached LED (PIN17) and button (PIN13), along with additional I/O breakouts (14 on rigid design, 4 on flex design)
 * DCDC converter for 40% power usage reduction
 * Meandering antenna for small board footprint
-* _Anything else?_
+* _Todo: Anything else?_
 
 ## Changing the default configuration (Rigid board only)
 
