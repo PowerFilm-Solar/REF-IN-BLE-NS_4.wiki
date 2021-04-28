@@ -2,7 +2,7 @@ PF_secure_bootloader allows for a user to update the application running on the 
 
 #### <a name="Merging"></a> Merging all the hex files
 
-Creating a "all in one" hex file that contains the application data, bootloader data, and softdevice data is useful and sometimes required by specific applications. The PF_ble_app_blinky example requires both the bootloader and softdevice, and therefore cannot be programmed directly onto the nRF52832 with SEGGER. This section guides the user on how to merge the three hex files for proper flashing.
+Creating a "all in one" hex file that contains the application data, bootloader data, and softdevice data is useful and sometimes required by specific applications. The PF_ble_app_blinky example requires both the bootloader and softdevice, and therefore requires the user to merge the three hex files into one or use post-build scripts in SEGGER to flash over the soft device and bootloader after the application. This section guides the user on how to merge the three hex files for proper flashing.
 
 1. If you haven't already, check out the getting started section and follow [Nordic's guide to compiling the bootloader](https://infocenter.nordicsemi.com/topic/sdk_nrf5_v17.0.2/ble_sdk_app_dfu_bootloader.html), completing the guide up to step 3, compile the bootloader, using PF_secure_bootloader.
     - Once PF_secure_bootloader is compiled, you can test it by flashing it to the device using SEGGER studio.
