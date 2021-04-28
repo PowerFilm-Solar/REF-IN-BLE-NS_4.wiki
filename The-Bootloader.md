@@ -25,7 +25,8 @@ To create a DFU package that can be transmitted:
 
 1. Copy the hex file to the application you want to transmit to a temporary folder
 2. Copy your private key to the same temporary folder
-3. Run the command ` nrfutil.exe pkg generate --hw-version 52 --sd-req 0x101 --application-version 0xff --application APP_NAME.hex --key-file ../priv.pem APP_NAME.zip` 
+3. Run the command ` nrfutil.exe pkg generate --app-boot-validation NO_VALIDATION --hw-version 52 --sd-req 0x101 --application-version 0xff --application APP_NAME.hex --key-file ../priv.pem APP_NAME.zip` 
+   - **Note:** You will get a large warning stating that using NO_VALIDATION is not recommended for production builds. Currently, the validation process takes too much power and will be modified in a future version of this repository to reduce power usage.
 
 #### <a name="Segger"></a>Flashing combined bootloader and application with SEGGER
 
