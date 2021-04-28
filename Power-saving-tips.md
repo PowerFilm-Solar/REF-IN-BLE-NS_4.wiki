@@ -17,7 +17,7 @@ In order to reliably run the nRF52832 at the lowest rated light level changes to
   - All minimum and maximum connection intervals, advertising intervals, and connection supervisory time-outs are increased. This reduces the average amount of time the radio is powered on, reducing the average power consumed.
   - Reduced MTU size. This decreases the number of bytes sent in each Bluetooth transaction, which decreases the duration that the radio is powered on.
   - All delay_us and delay_ms functions are switched with app_timers.
-  - FIRST_CONN_PARAMS_UPDATE_DELAY decreased to 200 ms. Allows the server and client to set the connection interval to what is defined in the firmware as fast as possible, instead of being set to a low connection interval which requires more power
+  - FIRST_CONN_PARAMS_UPDATE_DELAY decreased to 500 ms. Allows the server and client to set the connection interval to what is defined in the firmware as fast as possible, instead of being set to a low connection interval which requires more power
   - Decrease the transmit power of the radio to -12dB
 - Possible power saving implementations for future designs:
   - Enable the DCDC converter right after the soft device has been initialized
