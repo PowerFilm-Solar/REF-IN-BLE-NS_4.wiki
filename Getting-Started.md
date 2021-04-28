@@ -52,8 +52,6 @@ The REF-IN-BLE-NS requires an external power source when being programmed. This 
 4. Disconnect the battery and tag connect from the REF-IN-BLE-NS and put it into an area with light shining on the solar cell. If everything went proper the onboard LED should be blinking every 3 seconds. Connect to it with the [NRF Connect desktop application](https://www.nordicsemi.com/Software-and-tools/Development-Tools/nRF-Connect-for-desktop) or use a heart rate monitor phone app to interact with the firmware.
    - **Note:** There is currently a bug where the central device will not update the connection parameters automatically. If using NRF Connect, set the minimum and maximum connection intervals to 2000 and 3000 ms, respectively.
 
-# Add figure of how to connect REF-IN-BLE-NS here
-
 Congratulations! You have flashed your first firmware to the REF-IN-BLE-NS! For advanced flashing instructions, follow [this link to the bootloader section of the wiki.](#bootloader)
 
 #### Wiki Links:
