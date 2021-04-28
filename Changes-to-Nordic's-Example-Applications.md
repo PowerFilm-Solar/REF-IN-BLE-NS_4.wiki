@@ -39,7 +39,7 @@ In addition to the above, the following changes have been made to PF_ble_app_hrs
 - Disabled the peer manager due to it taking too much power to boot
 - Added `case BLE_GATTS_EVT_SYS_ATTR_MISSING:` to ble_evt_handler function. Needed after removing peer manager.
 
-The modifications to PF_ble_app_hrs allow the application to run at an average of 14.54 uA at 2.5 V, or 36.35 uW, while advertising. While connected, it uses an average of 9.2 uA at 2.5 V, or 23 uW.
+The modifications to PF_ble_app_hrs allow the application to run at an average of 13.55 uA at 2.5 V, or 33.875 uW, while advertising. While connected, it uses an average of 11.60 uA at 2.5 V, or 29 uW.
 
 #### Wiki Links:
 
