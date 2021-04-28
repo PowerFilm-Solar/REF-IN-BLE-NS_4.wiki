@@ -10,7 +10,7 @@ Many changes have been made to Nordic's example applications in order to for the
 | `#define NRF_LOG_ENABLED 0`                                  | Disables the log, reducing power usage by 5uA on average     |
 | `#define PM_FLASH_BUFFERS 1`                                 | Reduces the amount of ram used to the minimum amount         |
 
-### <a name="PF_ble_app_blinky"></a>PF_ble_app_blinky
+### <a name="PF_ble_app_blinky"></a> [PF_ble_app_blinky](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/tree/main/PF_Examples/PF_ble_app_blinky)
 
 In addition to the above, the following changes have been made to ble_app_blinky:
 
@@ -20,13 +20,13 @@ In addition to the above, the following changes have been made to ble_app_blinky
 
 The modifications to PF_ble_app_blinky allow the application to run at an average of 11.1 uA at 2.5 V, or 27.8 uW, while advertising. While connected, it uses an average of 6.75 uA at 2.5 V, or 16.88 uW.
 
-### <a name="PF_ble_app_beacon"></a>PF_ble_app_beacon
+### <a name="PF_ble_app_beacon"></a> [PF_ble_app_beacon](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/tree/main/PF_Examples/PF_ble_app_beacon)
 
 A very slightly modified bsp.c was added to the application folder along with a changed bsp_config.h in the config folder. The include order was changed on bsp.c to allow the modified bsp_config.h to have precedence over the once located in components/libraries/bsp.
 
 The modifications to PF_ble_app_beacon allow the application to run at an average of 7.92 uA at 2.5 V, effectively using 19.8 uW of power.
 
-### <a name="PF_ble_app_hrs"></a>PF_ble_app_hrs
+### <a name="PF_ble_app_hrs"></a> [PF_ble_app_hrs](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/tree/main/PF_Examples/PF_ble_app_hrs)
 
 - Known bug: The firmware will not request a connection parameter update from the central device. A temporary fix is manually setting the connection parameters on the central device before connecting to the firmware.
 
