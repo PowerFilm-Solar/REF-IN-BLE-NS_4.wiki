@@ -14,7 +14,7 @@ What you will need:
      width= 500px />
 </p>
 <p align="center">
-   _Figure 1: A REF-IN-BLE-NS being programmed using a PCA10040 as a JLINK programmer and two AA batteries as a power source._
+   Figure 1: A REF-IN-BLE-NS being programmed using a PCA10040 as a JLINK programmer and two AA batteries as a power source.
 </p>
 
 The REF-IN-BLE-NS requires an external power source when being programmed. This is because writing firmware takes more power than what the 2 220uF capacitors can provide. Wiring is straight forward. Simply wire the positive side of your external supply to the "BATT" terminal, connect the negative side of the supply to ground, and connect your tag connect to your preferred JTAG programmer. 
@@ -22,6 +22,9 @@ The REF-IN-BLE-NS requires an external power source when being programmed. This 
 <img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Getting%20Started/Programming_Wiring_Diagram.png"
      alt="Programming wire diagram"
      width= 500px />
+</p>
+<p align="center">
+   Figure 2: Diagram of the REF-IN-BLE-NS with pins labeled for programming
 </p>
 
 #### Quick Installation
@@ -43,10 +46,11 @@ The REF-IN-BLE-NS requires an external power source when being programmed. This 
 
 #### Flashing the PF_ble_app_blinky example firmware to the REF-IN-BLE-NS
 
-1. Navigate to %SDK_LOCATION%/examples/PF_Firmware_Examples/PF_ble_app_blinky/pca10040/s132/ses and open ble_app_blinky_pca10040_s132. This should open a project in SEGGER Studio
-2. Connect the J-Link to the computer and the tag connect to the REF-IN-BLE-NS and connect the 2.5 to 3.7 Volt external power supply to the battery and ground terminals (See figure below)
+1. Navigate to %SDK_LOCATION%/examples/PF_Firmware_Examples/PF_ble_app_hrs/pca10040/s132/ses and open PF_ble_app_hrs. This should open a project in SEGGER Studio
+2. Connect the J-Link to the computer and the tag connect to the REF-IN-BLE-NS and connect the 2.5 to 3.7 Volt external power supply to the battery and ground terminals (See figure 2)
 3. In SEGGER, click the "Build->Build and Run" button to program the device
-4. Disconnect the battery and tag connect from the REF-IN-BLE-NS and put it into an area with light shining on it. If everything went proper the onboard LED should be blinking every 3 seconds. Connect to it with the [NRF Connect desktop application](https://www.nordicsemi.com/Software-and-tools/Development-Tools/nRF-Connect-for-desktop) or use the nRF Blinky phone app to interact with the firmware
+4. Disconnect the battery and tag connect from the REF-IN-BLE-NS and put it into an area with light shining on the solar cell. If everything went proper the onboard LED should be blinking every 3 seconds. Connect to it with the [NRF Connect desktop application](https://www.nordicsemi.com/Software-and-tools/Development-Tools/nRF-Connect-for-desktop) or use a heart rate monitor phone app to interact with the firmware.
+   - **Note:** There is currently a bug where the central device will not update the connection parameters automatically. If using NRF Connect, set the minimum and maximum connection intervals to 2000 and 3000 ms, respectively.
 
 # Add figure of how to connect REF-IN-BLE-NS here
 
