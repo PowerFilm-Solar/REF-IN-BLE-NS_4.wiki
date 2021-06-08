@@ -10,7 +10,12 @@ Creating a "all in one" hex file that contains the application data, bootloader 
 3. Navigate to your desired application (in this case PF_ble_app_blinky) and compile it if you haven't already. Copy the hex file of your application to the same temporary folder where you copied the bootloader hex file. 
 4. Copy the soft device (located at nRF5_SDK_17.0.2\components\softdevice\s132\hex) into the temporary folder
 5. Copy the mergehex and nrfutil programs provided from Nordic into the temporary folder
-6. Open a terminal or command prompt and copy the following commands, replacing the various hex file names with the names of your specific application, bootloader, and softdevice and replace the E:\ with the location of your J-Link device:
+<p align="center">
+   <img src="https://raw.githubusercontent.com/PowerFilm-Solar/REF-IN-BLE-NS_4/main/Wiki%20Photos/Bootloader/Files%20Needed.PNG"
+     alt="Files Needed" />
+</p>
+
+6. Open a terminal or command prompt, change the working directory to the temporary folder and copy the following commands, replacing the various hex file names with the names of your specific application, bootloader, and softdevice and replace the E:\ with the location of your J-Link device:
 ```
 nrfutil settings generate --family NRF52 --application PF_ble_app_blinky.hex --application-version 0 --bootloader-version 0 --bl-settings-version 1 SETTINGS.hex
 mergehex -m PF_ble_app_blinky.hex SETTINGS.hex -o APP+SETTINGS.hex
