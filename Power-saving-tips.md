@@ -8,12 +8,14 @@ Here are some guides from Nordic on how to reduce power usage:
 - https://devzone.nordicsemi.com/nordic/short-range-guides/b/hardware-and-layout/posts/nrf51-current-consumption-guide
   - Note: This article was wrote for nRF51 designs, but much of the information is still relevant
 
-### Hardware 
+### Hardware Changes
 
-- Changes from PowerFilm:
+- Changes from PowerFilm to the Nordic DK test circuit:
   - The DCDC converter is added as specified by Nordic, giving 40% reduction in power usage.
   - Enabled the external 32kHz LFCLK crystal
-  - Direct connection to the energy storage device, instead of going through the (possibly lossy) LDOs.
+- Changes from PowerFilm to the E-peas circuit:
+  - Direct connection to the energy storage device, providing higher system efficiency compared to using the AEM10941 LDO outputs.
+  - Custom overcharge, undercharge, and charge ready voltages set using external configuration resistors to match the nRF52832's operating voltages.
 - Possible power saving changes in future designs:
   - If a sensor or attached device requires power, consider adding a p-channel MOSFET controlled by a GPIO output to disconnect its power when it is not in use.
   - Change the antenna design. The meandering antenna was chosen due to its low space requirement. However, its transmitting strength is weaker than other antenna designs.
@@ -22,10 +24,10 @@ Here are some guides from Nordic on how to reduce power usage:
 ### Software
 
 - Changes from PowerFilm:
-  - All minimum and maximum connection intervals, advertising intervals, and connection supervisory time-outs are increased. This reduces the average amount of time the radio is powered on, reducing the average power consumed.
-  - Reduced MTU size. This decreases the number of bytes sent in each Bluetooth transaction, which decreases the duration that the radio is powered on.
-  - All delay_us and delay_ms functions are switched with app_timers.
-  - FIRST_CONN_PARAMS_UPDATE_DELAY decreased to 500 ms. Allows the server and client to set the connection interval to what is defined in the firmware as fast as possible, instead of being set to a low connection interval which requires more power
+  - All minimum and maximum connection intervals and advertising intervals are increased to greater than 1 second. This reduces the average amount of time the radio is powered on, reducing the average current from milli-Amps to an average of 12 micro-Amps. 
+  - Reduced NRF_SDH_BLE_GATT_MAX_MTU_SIZE. This decreases the number of bytes sent in each Bluetooth transaction, which decreases the duration that the radio is powered on. MTU sizes between 23 and 35 are used in PowerFilm's examples.
+  - All delay_us and delay_ms functions are switched with app_timers. Delay_us and delay_ms are power intensive due to constant polling of a timer from the CPU. App timers instead trigger an interrupt after the specified amount of time has passed, using much less power.
+  - FIRST_CONN_PARAMS_UPDATE_DELAY decreased to 500 ms. Allows the server and client to set the connection interval to what is defined in the firmware as fast as possible, instead of being set to a low connection interval which requires more power. Setting this too low will cause the connection parameters to not update at all.
   - Decrease the transmit power of the radio to -12dB
 - Possible power saving implementations for future designs:
   - Enable the DCDC converter right after the soft device has been initialized
