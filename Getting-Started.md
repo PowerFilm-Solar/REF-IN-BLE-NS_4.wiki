@@ -30,7 +30,7 @@ The REF-IN-BLE-NS requires an external power source when being programmed. This 
 #### Quick Installation
 
 1. Download and install the [J-Link Software](https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack)
-2. Download this repository and navigate to the folder "PF_Examples/Hex_files/Merged_Hex_Files/"
+2. Download this repository and navigate to the folder "PF_Examples/Hex_files/generated/"
 <p align="center">
 <img src="https://raw.githubusercontent.com/PowerFilm-Solar/REF-IN-BLE-NS_4/main/Wiki%20Photos/Getting%20Started/Hex_Files_Folder.PNG"
      alt="Hex_Files Folder and Contents" />
@@ -83,7 +83,7 @@ The REF-IN-BLE-NS requires an external power source when being programmed. This 
    Figure 6: The location of PF_Examples if the SDK was installed directly on C:\.
 </p>
 
-#### Flashing the PF_ble_app_blinky example firmware to the REF-IN-BLE-NS
+#### Flashing the PF_ble_app_hrs example firmware to the REF-IN-BLE-NS
 
 1. Navigate to %SDK_LOCATION%/examples/PF_Firmware_Examples/PF_ble_app_hrs/pca10040/s132/ses and open PF_ble_app_hrs. This should open a project in SEGGER Studio
 <p align="center">
@@ -96,7 +96,7 @@ The REF-IN-BLE-NS requires an external power source when being programmed. This 
 
 2. Connect the J-Link to the computer and the tag connect to the REF-IN-BLE-NS and connect the 2.5 to 3.7 Volt external power supply to the battery and ground terminals (See figure 2)
 3. In SEGGER, click the "Build->Build and Run" button to program the device
-4. Disconnect the battery and tag connect from the REF-IN-BLE-NS and put it into an area with light shining on the solar cell. If everything went proper the onboard LED should be blinking every 3 seconds. Connect to it with the [NRF Connect desktop application](https://www.nordicsemi.com/Software-and-tools/Development-Tools/nRF-Connect-for-desktop) or use a heart rate monitor phone app to interact with the firmware.
+4. Disconnect the battery and tag connect from the REF-IN-BLE-NS and put it into a well lit indoor environment of at least 200 lux. If the device was programmed properly, the onboard LED should be blinking every 3 seconds. Connect to it with the [NRF Connect desktop application](https://www.nordicsemi.com/Software-and-tools/Development-Tools/nRF-Connect-for-desktop) or use a heart rate monitor phone app to interact with the firmware.
    - **Note:** There is currently a bug where the central device will not update the connection parameters automatically. If using NRF Connect, set the minimum and maximum connection intervals to 2000 and 3000 ms, respectively.
 <p align="center">
 <img src="https://raw.githubusercontent.com/PowerFilm-Solar/REF-IN-BLE-NS_4/main/Wiki%20Photos/Getting%20Started/Connection_To_HRM_Desktop_App.PNG"
