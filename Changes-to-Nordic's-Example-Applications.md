@@ -1,4 +1,4 @@
-Many changes have been made to Nordic's example applications in order to for them to run at below 20 uA. Each change to the default has a comment with the phrase "mod pf", allowing it to be easy to search and notice changes. All of the provided PowerFilm examples have these modifications to them:
+Many changes have been made to Nordic's example applications in order to for them to run below 20 uA. Changes are commented with the phrase "mod pf", allowing them to be easily searched and apparent. All of the provided PowerFilm examples have these modifications to them:
 
 | Change to code                                               | Benefit                                                      |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
@@ -22,7 +22,7 @@ The modifications to PF_ble_app_blinky allow the application to run at an averag
 
 ### <a name="PF_ble_app_beacon"></a> [PF_ble_app_beacon](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/tree/main/PF_Examples/PF_ble_app_beacon)
 
-A very slightly modified bsp.c was added to the application folder along with a changed bsp_config.h in the config folder. The include order was changed on bsp.c to allow the modified bsp_config.h to have precedence over the once located in components/libraries/bsp.
+bsp.c and bsp_config.h were modified to disable the internal pullups on the buttons. 
 
 The modifications to PF_ble_app_beacon allow the application to run at an average of 7.92 uA at 2.5 V, effectively using 19.8 uW of power.
 
@@ -32,11 +32,11 @@ The modifications to PF_ble_app_beacon allow the application to run at an averag
 
 In addition to the above, the following changes have been made to PF_ble_app_hrs:
 
-- Similar to the beacon app, a modified bsp.c and bsp_config.h are added to the application.
+- Similar to the beacon app, a modified bsp.c and bsp_config.h are added to the project folder.
 - The LED blinks to indicate if it is advertising or connected. It will blink once every three seconds to indicate advertising and blink twice every three seconds to indicate a connection.
 - App timer intervals are increased
-- TX power is set using the last function in advertising init, due to the use of the soft device
-- Disabled the peer manager due to it taking too much power to boot
+- Setting the TX power is done at the end of advertising init after m_advertising.adv_handle is set.
+- Disabled the peer manager due to it taking too much power to boot. Bonding/pairing functionality is disabled as a result.
 - Added `case BLE_GATTS_EVT_SYS_ATTR_MISSING:` to ble_evt_handler function. Needed after removing peer manager.
 
 The modifications to PF_ble_app_hrs allow the application to run at an average of 13.55 uA at 2.5 V, or 33.875 uW, while advertising. While connected, it uses an average of 11.60 uA at 2.5 V, or 29 uW.
