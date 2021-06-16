@@ -1,3 +1,9 @@
+The ability to update device firmware (DFU) over-the-air (OTA) of field deployed units is an important function for many applications.
+
+Compared to steady state BLE operation, the standard DFU process requires a high constant power consumption over a long period of time, much more power than a small indoor PV cell could supply.
+
+This low power optimized bootloader spreads out the DFU process to achieve a very low average power consumption, able to operate from an indoor PV cell at 200 lux.
+
 PF_secure_bootloader allows for a user to update the application running on the nRF52832 over the air. To get started setting up the code for the bootloader, follow [Nordic's guide](https://infocenter.nordicsemi.com/topic/sdk_nrf5_v17.0.2/ble_sdk_app_dfu_bootloader.html).
 
 #### <a name="Merging"></a> Merging all the hex files
