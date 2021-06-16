@@ -48,8 +48,9 @@ The REF-IN-BLE-NS requires an external power source when being programmed. This 
    Figure 4: The JLINK hardware interface appearing as a new drive.
 </p>
 
-4. Drag the file "PF_ble_app_blinky_WITH_SDBL.hex" and drop it onto the new JLINK drive. This will reprogram the flash on the NRF chip.
-5. If the onboard LED is not blinking after a minute, disconnect the battery and cover the solar panel for one minute, then uncover the solar panel. This will reset the NRF chip.
+4. Remove the jumper labeled "nRF current measurement" located next to the tag connect header on the PCA10040 
+5. Drag the file "PF_ble_app_blinky_WITH_SDBL.hex" and drop it onto the new JLINK drive. This will reprogram the flash on the NRF chip.
+6. If the onboard LED is not blinking after a minute, disconnect the battery and cover the solar panel for one minute, then uncover the solar panel. This will reset the NRF chip.
 
 #### Setting up the programming environment
 
