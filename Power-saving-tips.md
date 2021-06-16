@@ -1,4 +1,12 @@
-In order to reliably run the nRF52832 at the lowest rated light level changes to hardware and software must be made to reduce the power usage. The changes made by PowerFilm to Nordic's provided examples are outlined in this section, along with tips to reduce power usage in other projects.
+In order to reliably run the nRF52832 using indoor solar panels at 200 lux, changes to hardware and software must be made to reduce the power usage. The changes made by PowerFilm to Nordic's provided examples are outlined in this section, along with tips to reduce power usage in other projects.
+
+#### Guides from Nordic
+
+Here are some guides from Nordic on how to reduce power usage:
+
+- https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/optimizing-power-on-nrf52-designs
+- https://devzone.nordicsemi.com/nordic/short-range-guides/b/hardware-and-layout/posts/nrf51-current-consumption-guide
+  - Note: This article was wrote for nRF51 designs, but much of the information is still relevant
 
 ### Hardware 
 
@@ -26,14 +34,6 @@ In order to reliably run the nRF52832 at the lowest rated light level changes to
 #### Testing Current Consumption
 
 Most of the current consumption tests were done using the PCA10040 nRF52832 development board and the PCA63511 power profiler kit (PPK). Ways to test current on the development board and external boards like the REF-IN-BLE-NS are outlined in [this article](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fug_ppk%2FUG%2Fppk%2FPPK_user_guide_Quick_start.html&cp=6_6_3). The PPK is a powerful tool due to it's high sample rate and easy to use interface.
-
-#### Guides from Nordic
-
-Here are some guides from Nordic on how to reduce power usage even further:
-
-- https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/optimizing-power-on-nrf52-designs
-- https://devzone.nordicsemi.com/nordic/short-range-guides/b/hardware-and-layout/posts/nrf51-current-consumption-guide
-  - Note: This article was wrote for nRF51 designs, but much of the information is still relevant
 
 #### Wiki Links:
 
