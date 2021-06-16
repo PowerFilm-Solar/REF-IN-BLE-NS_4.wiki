@@ -9,6 +9,7 @@ Here are some guides from Nordic on how to reduce power usage:
   - Note: This article was wrote for nRF51 designs, but much of the information is still relevant
 
 ### Hardware Changes
+Implementations of hardware changes are outlined in the [Schematic and Board Layout section](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Schematic-and-Board-Layout)
 
 - Changes from PowerFilm to the Nordic DK test circuit:
   - The DCDC converter is added as specified by Nordic, giving 40% reduction in power usage.
@@ -22,6 +23,7 @@ Here are some guides from Nordic on how to reduce power usage:
   - Add more capacitors if no other options are viable
 
 ### Software
+Implementations of software changes are outlined in the [Software Configuration](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Changes-to-Nordic's-Example-Applications)
 
 - Changes from PowerFilm:
   - All minimum and maximum connection intervals and advertising intervals are increased to greater than 1 second. This reduces the average amount of time the radio is powered on, reducing the average current from milli-Amps to an average of 12 micro-Amps. 
@@ -41,7 +43,7 @@ Most of the current consumption tests were done using the PCA10040 nRF52832 deve
 
 - [Getting started](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Getting-Started)
 - [Power saving tips](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Power-saving-tips)
-- [Hardware configuration](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Hardware-Configuration)
+- [Schematic and Board Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Schematic-and-Board-Layout)
 - Software configuration
   - [Changes to Nordic's example applications](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Changes-to-Nordic's-Example-Applications)
     - [PF_ble_app_blinky](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Changes-to-Nordic's-Example-Applications#PF_ble_app_blinky)
