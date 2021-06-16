@@ -1,5 +1,21 @@
 The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10941, the LDO bypass circuit, and the Nordic nRF52832. Most of the changes the user would make to the hardware are to the E-peas configuration. The default configurations of each chip are stated here, along with its datasheets (if applicable):
 
+## Links to schematics and layouts:
+
+| Board Revision | Schematic | Layout |
+| -------------- | --------- | ------ |
+| Rigid          | [Rigid Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Rigid/schematic.pdf) | [Rigid Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Rigid/layout.pdf) |
+| Flex           | [Flex Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Flex/schematic.pdf) | [Flex Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Flex/layout.pdf) |
+
+### Notes on the default configuration of the REF-IN-BLE-NS
+
+#### [LL200-2.4-37](https://www.powerfilmsolar.com/markets/ll200-24-37)
+
+* 54 x 36.5 mm indoor solar panel.
+* Produces 43 uA, 1.6 V at 200 Lux, 214 uA, 2.1 V at 1000 Lux
+* Laser ablated backside contacts to provide a mounting point to PCB using conductive epoxy
+* Recommended landing footprint TODO
+
 #### [E-peas AEM10941](https://e-peas.com/wp-content/uploads/2020/04/DS_AEM10941.pdf)
 
 * Low power solar energy harvester. Uses power point tracking to maximize power output of the solar cell. Stores energy into the attached energy storage component.
@@ -11,9 +27,8 @@ The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10
 
 #### LDO Bypass Circuit
 
-* Allows for direct powering of nRF52832 instead of through somewhat lossy LDOs
-* Applications run for 80% longer vs. using HVOUT on AEM10941
-* Uses STAT[0] from AEM10941 to enable output from storage component, meaning output is enabled once the storage component reaches V_CHRDY.
+* Allows for direct powering of nRF52832 from the storage element resulting in higher system efficiency and up to 80% longer runtime without light compared to using LDO outputs.
+* STAT[0] status signal is used to drive the switch connecting the nRF device power to the storage element. The switch turns ON once the storage element is charged to V_CHRDY and OFF after discharging to V_OVDIS. 
 * Made up of only 3 components: one n-channel MOSFET, one p-channel MOSFET, and one resistor.
 
 <p align="center">
@@ -28,7 +43,8 @@ The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10
 * Attached LED (PIN17) and button (PIN13), along with additional I/O breakouts (14 on rigid design, 4 on flex design)
 * DCDC converter for 40% power usage reduction
 * Meandering antenna for small board footprint
-* _Todo: Anything else?_
+* 0603 external components
+* Resistor attached to ADC to provide a way to measure VDD
 
 ## Changing the default configuration (Rigid board only)
 
@@ -41,12 +57,6 @@ The rigid board design comes with many solder bridges that the user can change i
 * R5-R6: Used to set a custom output voltage on HVOUT in the custom configuration mode. Remove these if not using the custom configuration mode.
 * ENBAL: Should be bridged if not using a capacitor which requires balancing. This ties balance to ground, required by the AEM10941 when not in use.
 
-## Links to schematics and layouts:
-
-| Board Revision | Schematic | Layout |
-| -------------- | --------- | ------ |
-| Rigid          | [Rigid Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Rigid/schematic.pdf) | [Rigid Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Rigid/layout.pdf) |
-| Flex           | [Flex Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Flex/schematic.pdf) | [Flex Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Flex/layout.pdf) |
 
 #### Wiki Links:
 
