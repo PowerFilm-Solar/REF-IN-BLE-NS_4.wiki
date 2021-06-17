@@ -56,18 +56,3 @@ The rigid board design comes with many solder bridges that the user can change i
 * R1-R4: Used to set V_OVDIS, V_CHRDY, and V_OVCH. It is recommended to keep V_OVDIS to 2.2 V and V_OVCH to 3.7 V. V_CHRDY can be set anywhere between these, but keep in mind that the initial boot of the nRF52832 uses a good portion of current.
 * R5-R6: Used to set a custom output voltage on HVOUT in the custom configuration mode. Remove these if not using the custom configuration mode.
 * ENBAL: Should be bridged if not using a capacitor which requires balancing. This ties balance to ground, required by the AEM10941 when not in use.
-
-
-#### Wiki Links:
-
-- [Getting started](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Getting-Started)
-- [Power saving tips](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Power-saving-tips)
-- [Schematic and Board Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Schematic-and-Board-Layout)
-- Software configuration
-  - [Changes to Nordic's example applications](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Changes-to-Nordic's-Example-Applications)
-    - [PF_ble_app_blinky](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Changes-to-Nordic's-Example-Applications#PF_ble_app_blinky)
-    - [PF_ble_app_beacon](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Changes-to-Nordic's-Example-Applications#PF_ble_app_beacon)
-    - [PF_ble_app_hrs](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Changes-to-Nordic's-Example-Applications#PF_ble_app_hrs)
-  - [The bootloader](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/The-Bootloader)
-    - [Performing an OTA DFU](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/The-Bootloader#Performing)
-    - [Changes in PF_secure_bootloader](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/The-Bootloader#Changes)
