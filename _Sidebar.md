@@ -1,6 +1,7 @@
 #### Wiki Links:
 
 - [Getting started](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Getting-Started)
+- [Energy Harvesting Overview](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Energy-Harvesting-Overview)
 - [Power saving tips](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Power-saving-tips)
 - [Schematic and Board Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/wiki/Schematic-and-Board-Layout)
 - Software configuration
