@@ -38,3 +38,11 @@ Implementations of software changes are outlined in the [Software Configuration]
 #### Testing Current Consumption
 
 Most of the current consumption tests were done using the PCA10040 nRF52832 development board and the PCA63511 power profiler kit (PPK). Ways to test current on the development board and external boards like the REF-IN-BLE-NS are outlined in [this article](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fug_ppk%2FUG%2Fppk%2FPPK_user_guide_Quick_start.html&cp=6_6_3). The PPK is a powerful tool due to it's high sample rate and easy to use interface.
+<p align="center">
+   <img src="https://raw.githubusercontent.com/PowerFilm-Solar/REF-IN-BLE-NS_4/main/Wiki%20Photos/Power%20Saving%20Tips/PPK.PNG"
+     alt="PPK"
+     width= 500px />
+</p>
+<p align="center">
+   Figure 1: A screenshot of the PPK in use
+</p>
