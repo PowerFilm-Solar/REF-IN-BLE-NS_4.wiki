@@ -14,7 +14,12 @@ The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10
 * 54 x 36.5 mm indoor solar panel.
 * Produces 43 uA, 1.6 V at 200 Lux, 214 uA, 2.1 V at 1000 Lux
 * Laser ablated backside contacts to provide a mounting point to PCB using conductive epoxy
-* Recommended landing footprint TODO
+* Recommended landing footprint:
+
+<p align="center">
+   <img src="https://raw.githubusercontent.com/PowerFilm-Solar/REF-IN-BLE-NS_4/main/Wiki%20Photos/Hardware%20Configuration/Recommended_Footprint.PNG"
+     alt="Recommended footprint" />
+</p>
 
 #### [E-peas AEM10941](https://e-peas.com/wp-content/uploads/2020/04/DS_AEM10941.pdf)
 
