@@ -19,3 +19,8 @@ Benefits of the AEM10941:
 - Compatible with multiple storage elements ( LiPo, NiMH, Li-Ion, Super-Capacitors, Capacitors )
 - More benefits listed in the Layout and Schematics section of the wiki
 
+The energy storage configuration of the REF-IN-BLE-NS is two 220 uF capacitors that directly power the nRF52832. The two 220 uF capacitors take 70 seconds at 200 lux to charge from 0 V to 3.28 V which enables the power output to the BLE chip. It takes only 10 seconds at 1000 lux. The BLE chip operates from 2.15 V to 3.68 V, giving an effective working range of 1.53 V. In total, that gives 673 uC of storable charge.
+
+Super-capacitors can be added to the REF-IN-BLE-NS rigid board using the pin breakouts in addition to the pads for AVX and CAP-XX brand super-capacitors. Charge times can be calculated by using the formula (3.28 V)^2*(# of Fahrads)/(# of W), where (# of W) is 68 uW for 200 Lux settings and 450 uW for 1000 Lux settings. 
+
+If the power produced or charge times are unacceptable, please feel free to contact Powerfilm to create a solution that meets your needs and requirements.
