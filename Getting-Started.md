@@ -97,8 +97,18 @@ The REF-IN-BLE-NS requires an external power source when being programmed. This 
 
 2. Connect the J-Link to the computer and the tag connect to the REF-IN-BLE-NS and connect the 2.5 to 3.7 Volt external power supply to the battery and ground terminals (See figure 2)
 3. In SEGGER, click the "Build->Build and Run" button to program the device
-4. Disconnect the battery and tag connect from the REF-IN-BLE-NS and put it into a well lit indoor environment of at least 200 lux. If the device was programmed properly, the onboard LED should be blinking every 3 seconds. Connect to it with the [NRF Connect desktop application](https://www.nordicsemi.com/Software-and-tools/Development-Tools/nRF-Connect-for-desktop) or use a heart rate monitor phone app to interact with the firmware.
-   - **Note:** There is currently a bug where the central device will not update the connection parameters automatically. If using NRF Connect, set the minimum and maximum connection intervals to 2000 and 3000 ms, respectively.
+4. Disconnect the battery and tag connect from the REF-IN-BLE-NS and put it into a well lit indoor environment of at least 200 lux. If the device was programmed properly, the onboard LED should be blinking every 3 seconds.
+
+#### Using the NRF Connect Desktop Application
+
+The easiest way to connect, test, and debug the nRF52832 is using the the NRF Connect desktop application.
+
+1. Download and install the [NRF Connect desktop application](https://www.nordicsemi.com/Software-and-tools/Development-Tools/nRF-Connect-for-desktop)
+2. Launch the desktop application and install the "Bluetooth Low Energy" app
+3. Attach the nRF current measurement jumper on the PCA10040 and select it using the "Select device" menu in the top right. Program the device if the app prompts you to.
+4. Once the PCA10040 is connected, you can scan for devices. The device you want to connect to should appear once scanning has been started.
+5. Click "Connect" to connect to your specified device and see its services and characteristics.
+
 <p align="center">
 <img src="https://raw.githubusercontent.com/PowerFilm-Solar/REF-IN-BLE-NS_4/main/Wiki%20Photos/Getting%20Started/Connection_To_HRM_Desktop_App.PNG"
      alt="PF_ble_hrs location" />
@@ -106,6 +116,9 @@ The REF-IN-BLE-NS requires an external power source when being programmed. This 
 <p align="center">
    Figure 8: The NRF Connect Desktop Application connected to the REF-IN-BLE-NS running the HRM firmware.
 </p>
+
+   - **Note:** There is currently a bug where the central device will not update the connection parameters automatically. If using NRF Connect, set the minimum and maximum connection intervals to 2000 and 3000 ms, respectively.
+
 
 Congratulations! You have flashed your first firmware to the REF-IN-BLE-NS! For advanced flashing instructions, follow [this link to the bootloader section of the wiki.](#bootloader)
 
