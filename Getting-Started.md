@@ -105,19 +105,48 @@ The easiest way to connect, test, and debug the nRF52832 is using the the NRF Co
 
 1. Download and install the [NRF Connect desktop application](https://www.nordicsemi.com/Software-and-tools/Development-Tools/nRF-Connect-for-desktop)
 2. Launch the desktop application and install the "Bluetooth Low Energy" app
+<p align="center">
+<img src="https://raw.githubusercontent.com/PowerFilm-Solar/REF-IN-BLE-NS_4/main/Wiki%20Photos/Getting%20Started/BLE_Install.PNG"
+     alt="BLE_Install" />
+</p>
+<p align="center">
+   Figure 8: Installing BT Low Energy
+</p>
+
 3. Attach the nRF current measurement jumper on the PCA10040 and select it using the "Select device" menu in the top right. Program the device if the app prompts you to.
-4. Once the PCA10040 is connected, you can scan for devices. The device you want to connect to should appear once scanning has been started.
-5. Click "Connect" to connect to your specified device and see its services and characteristics.
+<p align="center">
+<img src="https://raw.githubusercontent.com/PowerFilm-Solar/REF-IN-BLE-NS_4/main/Wiki%20Photos/Getting%20Started/Select_Dev.PNG"
+     alt="Select Dev" />
+</p>
+<p align="center">
+   Figure 9: Select PCA10040
+</p>
+
+4. Configure the connection parameters of the central device. A connection interval of 1000 ms and a supervision timeout value of 30000 ms works best.
+<p align="center">
+<img src="https://raw.githubusercontent.com/PowerFilm-Solar/REF-IN-BLE-NS_4/main/Wiki%20Photos/Getting%20Started/Select_Conn_Params.png"
+     alt="Select_Conn_Params" />
+</p>
+<p align="center">
+<img src="https://raw.githubusercontent.com/PowerFilm-Solar/REF-IN-BLE-NS_4/main/Wiki%20Photos/Getting%20Started/Preferred_Conn_Params.png"
+     alt="Preferred_Conn_Params" />
+</p>
+<p align="center">
+   Figure 10: Setting the connection parameters on the central device
+</p>
+
+5. Click scan on the right side of program to scan for devices. The device you want to connect to should appear once scanning has been started.
+6. Click "Connect" to connect to your specified device and see its services and characteristics.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/PowerFilm-Solar/REF-IN-BLE-NS_4/main/Wiki%20Photos/Getting%20Started/Connection_To_HRM_Desktop_App.PNG"
      alt="PF_ble_hrs location" />
 </p>
 <p align="center">
-   Figure 8: The NRF Connect Desktop Application connected to the REF-IN-BLE-NS running the HRM firmware.
+   Figure 11: The NRF Connect Desktop Application connected to the REF-IN-BLE-NS running the HRM firmware.
 </p>
 
-   - **Note:** There is currently a bug where the central device will not update the connection parameters automatically. If using NRF Connect, set the minimum and maximum connection intervals to 2000 and 3000 ms, respectively.
+   - **Note:** There is currently a bug with HRM where the central device will not update the connection parameters automatically. If using NRF Connect, set the connection interval to at lest 1000 ms.
 
 
 Congratulations! You have flashed your first firmware to the REF-IN-BLE-NS! For advanced flashing instructions, follow [this link to the bootloader section of the wiki.](#bootloader)
