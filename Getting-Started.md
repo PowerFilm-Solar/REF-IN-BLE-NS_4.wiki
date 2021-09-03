@@ -11,10 +11,10 @@ What you will need:
 <p align="center">
    <img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Getting%20Started/Real_Programming_Wire_Diagram.jpg"
      alt="Programming wire diagram"
-     width= 25% />
+     width= 40% />
 <img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Getting%20Started/top_vdd_ground.png"
      alt="Programming wire diagram"
-     width= 25% />
+     width= 40% />
 </p>
 <p align="center">
    Figure 1: Rigid (left) and Mini (right) designs being programmed using a PCA10040 as a JLINK programmer and two AA batteries as a power source.
