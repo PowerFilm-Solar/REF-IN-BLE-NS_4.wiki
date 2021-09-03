@@ -3,7 +3,7 @@ This guide will teach you how to install the programming environment, J-Link dri
 What you will need:
 
 - A computer with a modern operating system. This guide targets Windows users, but there are plenty of other guides for Mac and Linux users.
-- A [6 pin tag connect](https://www.tag-connect.com/product/tc2030-ctx-nl-6-pin-no-legs-cable-with-10-pin-micro-connector-for-cortex-processors) or EC06-CTX 6-pin Castellated Board-Edge cable (mini) 
+- A [6 pin tag connect](https://www.tag-connect.com/product/tc2030-ctx-nl-6-pin-no-legs-cable-with-10-pin-micro-connector-for-cortex-processors) (rigid and flex designs) or EC06-CTX 6-pin Castellated Board-Edge cable (mini design) 
 - A J-Link programmer. We recommend purchasing the [PCA10040 development board](https://docs.zephyrproject.org/1.13.0/boards/arm/nrf52_pca10040/doc/nrf52_pca10040.html) as it has a built in J-Link programmer and it is very useful to debug firmware before flashing it to the REF-IN-BLE-NS
 - An external power supply between 2.5 and 3.7 volts. Two double A batteries, a coin cell, or a DC power supply will all work. Just use whatever is accessible.
 
@@ -20,7 +20,7 @@ What you will need:
    Figure 1: Rigid (left) and Mini (right) designs being programmed using a PCA10040 as a JLINK programmer and two AA batteries as a power source.
 </p>
 
-The REF-IN-BLE-NS requires an external power source when being programmed. This is because writing firmware takes more power than what the 2 220uF capacitors can provide. Wiring is straight forward. Simply wire the positive side of your external supply to the "BATT", VDD, or PV+ terminals (circled in red), connect the negative side of the supply to ground (circled in green), and connect your tag connect to your preferred JTAG programmer. 
+The REF-IN-BLE-NS requires an external power source when being programmed. This is because writing firmware takes more power than what the 2 220uF capacitors can provide. Wiring is straight forward. Simply wire the positive side of your external supply to the "BATT", VDD, or PV+ terminals (circled in red), connect the negative side of the supply to ground (circled in green), and connect your tag connect cable to your preferred JTAG programmer. 
 <p align="center">
 <img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Getting%20Started/Programming_Wiring_Diagram.png"
      alt="Programming wire diagram"
