@@ -20,7 +20,7 @@ What you will need:
    Figure 1: Rigid (left) and Mini (right) designs being programmed using a PCA10040 as a JLINK programmer and two AA batteries as a power source.
 </p>
 
-The REF-IN-BLE-NS requires an external power source when being programmed. This is because writing firmware takes more power than what the 2 220uF capacitors can provide. Wiring is straight forward. Simply wire the positive side of your external supply to the "BATT" terminal, connect the negative side of the supply to ground, and connect your tag connect to your preferred JTAG programmer. 
+The REF-IN-BLE-NS requires an external power source when being programmed. This is because writing firmware takes more power than what the 2 220uF capacitors can provide. Wiring is straight forward. Simply wire the positive side of your external supply to the "BATT", VDD, or PV+ terminals (circled in red), connect the negative side of the supply to ground (circled in green), and connect your tag connect to your preferred JTAG programmer. 
 <p align="center">
 <img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Getting%20Started/Programming_Wiring_Diagram.png"
      alt="Programming wire diagram"
