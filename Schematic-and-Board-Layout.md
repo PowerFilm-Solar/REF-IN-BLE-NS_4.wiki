@@ -6,7 +6,7 @@ The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10
 | -------------- | --------- | ------ |
 | Rigid          | [Rigid Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Rigid/schematic.pdf) | [Rigid Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Rigid/layout.pdf) |
 | Flex           | [Flex Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Flex/schematic.pdf) | [Flex Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Flex/layout.pdf) |
-| Mini           | [Mini Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Mini/REF-BLE-MINI_Schematic.pdf) | [Mini Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Mini/REF-IN-BLE_Layout.pdf) |
+| Mini           | [Mini Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Mini/REF-BLE-MINI_Schematic.pdf) | [Mini Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Mini/REF-IN-MINI_Layout.pdf) |
 
 ### Notes on the default configuration of the REF-IN-BLE-NS
 
