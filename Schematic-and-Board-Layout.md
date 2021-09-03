@@ -53,6 +53,17 @@ The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10
 * 0603 external components
 * Resistor attached to ADC to provide a way to measure VDD
 
+### Notes on the Mini design and C-Charger circuit
+
+* C-Charger manages power delivered to the storage capacitors and the load (nRF module) using comparator logic and switching FETs. 
+* Solar energy charges storage element directly through diode D1 and pulled down through Q1 to terminate charging. 
+* The load (nRF module) is power directly from the storage caps through Q2 and is disconnected when system energy is depleted. 
+* By default, from cold start the load is not connected until the storage capacitors are charged to 2.4V. 
+* By default, the load is disconnected when storage capacitor voltage drops to 1.8V. 
+* Passive components are selected for uW range operation. When using C-Charging circuit in the mA range or higher, reduce resistor values and implement noise reduction to prevent erratic behavior. 
+* INQ3.6-24x44T module mounts to Molex 5034800600 FPC connectors. **Laser scribed fold lines are required for folding tabs and mounting PV on the backside of the PCB. 
+
+
 ## Changing the default configuration (Rigid board only)
 
 The rigid board design comes with many solder bridges that the user can change in order to disable or enable features of the AEM10941. The way to change these features are outlined here:
