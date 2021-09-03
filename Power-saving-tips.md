@@ -14,8 +14,8 @@ Implementations of hardware changes are outlined in the [Schematic and Board Lay
 - Changes from PowerFilm to the Nordic DK test circuit:
   - The DCDC converter is added as specified by Nordic, giving 40% reduction in power usage.
   - Enabled the external 32kHz LFCLK crystal
-- Changes from PowerFilm to the E-peas circuit:
-  - Direct connection to the energy storage device, providing higher system efficiency compared to using the AEM10941 LDO outputs.
+- Changes from PowerFilm to the E-peas circuit (Rigid and Flex designs only):
+  - Control module implemented to power nRF module directly from energy storage device, providing higher system efficiency compared to using the AEM10941 LDO outputs.
   - Custom overcharge, undercharge, and charge ready voltages set using external configuration resistors to match the nRF52832's operating voltages.
 - Possible power saving changes in future designs:
   - If a sensor or attached device requires power, consider adding a p-channel MOSFET controlled by a GPIO output to disconnect its power when it is not in use.
