@@ -8,7 +8,7 @@ The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10
 | Flex           | [Flex Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Flex/schematic.pdf) | [Flex Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Flex/layout.pdf) |
 | Mini           | [Mini Schematic](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Mini/REF-BLE-MINI_Schematic.pdf) | [Mini Layout](https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Boards/Mini/REF-BLE-MINI_Layout.pdf) |
 
-### Notes on the default configuration of the REF-IN-BLE-NS
+### Notes on the default configuration of the REF-IN-BLE-NS Rigid and Flex designs
 
 #### [LL200-2.4-37](https://www.powerfilmsolar.com/markets/ll200-24-37)
 
@@ -43,12 +43,13 @@ The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10
      width= 500px />
 </p>
 
-#### [Nordic nRF52832](https://infocenter.nordicsemi.com/pdf/nRF52832_PS_v1.4.pdf)
+#### [Nordic nRF52832 (all designs)](https://infocenter.nordicsemi.com/pdf/nRF52832_PS_v1.4.pdf) 
 
 * Low power BLE device with built in ARM Cortex M4 CPU
-* Attached LED (PIN17) and button (PIN13), along with additional I/O breakouts (14 on rigid design, 4 on flex design)
+* Attached LED (PIN17) and button (PIN13), along with additional I/O breakouts (14 on rigid design, 4 on flex/Mini design)
 * DCDC converter for 40% power usage reduction
-* Meandering antenna for small board footprint
+* Meandering antenna for small board footprint -- Rigid and Flex desgins. 
+* Standard Nordic reference antenna -- Mini design.
 * 0603 external components
 * Resistor attached to ADC to provide a way to measure VDD
 
