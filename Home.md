@@ -12,7 +12,7 @@ Each of the three designs feature a complete energy harvesting power management 
 
 ## Standard BLE Design
 
-Features a compact PV module SMT mounted to the circuit board via conductive epoxy. This design can run with a battery, supercap, or bank of standard capacitors. The e-peas AEM10941 charges the storage element and manages the power delivered to the Nordic BLE device. A custom direct power output feature maximizes efficiency and storage when using capacitors. 
+Features a compact PV module SMT mounted to the circuit board via conductive epoxy. This design can run with a battery, supercap, or bank of standard capacitors (default). The e-peas AEM10941 charges the storage element and manages the power delivered to the Nordic BLE device. A custom LDO Bypass circuit allow the nRF module to be power directly from the storage element, maximizing efficiency and storage when using capacitors. 
 
 Breakout pins provide access to the full feature set of the AEM PMIC which can be re-configured via solder bridge jumpers.  
 
@@ -27,6 +27,6 @@ Implemented on a two layer flex PCB, there is only limited access to reconfigure
 ## Mini BLE Design 
 The mini BLE reference design features a smaller PV cell mounted with FPC connector tabs. The panel tabs insert on the top side, and the panel is folded around and mounted to the backside.
 
-This design is battery-less and relies on a 500uF capacitor bank for storage. A simple comparator-based circuit charges the capacitors and manages power delivered to the Nordic BLE device.
+This design is battery-less and relies on a 500uF capacitor bank for storage. A simple C-Charger comparator-based circuit charges the capacitors and manages power delivered to the Nordic BLE device.
 
 At 200 lux, this design supports the Nordic blinky, HRM, and beacon example applications. 
