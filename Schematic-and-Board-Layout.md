@@ -62,10 +62,10 @@ The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10
 * By default, the load is disconnected when storage capacitor voltage drops to 1.8V. 
 * Passive components are selected for uW range operation. When using C-Charging circuit in the mA range or higher, reduce resistor values and implement noise reduction to prevent erratic behavior. 
 * R1-R4 resistor values can be modified to change charge and control configuration based on the system of equations below. R1 = x, R2 = a, R3 = b, R4 = z
- * 1.65 = H * ((1/y+1/z)^(-1)/((1/y+1/z)^(-1) +x));
- * 1.65 = L * (y/(y +x));
- * 1.65 = T*b/(a+b+x);
- * [WolframAlpha link to default configuration] (https://www.wolframalpha.com/input/?i=1.65+%3D+H+*+%28%281%2Fy%2B1%2Fz%29%5E%28-1%29%2F%28%281%2Fy%2B1%2Fz%29%5E%28-1%29+%2Bx%29%29%3B++1.65+%3D+L+*+%28y%2F%28y+%2Bx%29%29%3B+x%3D+.715%3B+z%3D+2%3B+a%3D4.02%3B+b%3D3.9%3B+y+%3D+a+%2B+b%3B+1.65+%3D+T*b%2F%28a%2Bb%2Bx%29%3B)
+  * 1.65 = H * ((1/y+1/z)^(-1)/((1/y+1/z)^(-1) +x));
+  * 1.65 = L * (y/(y +x));
+  * 1.65 = T*b/(a+b+x);
+  * [WolframAlpha link to default configuration] (https://www.wolframalpha.com/input/?i=1.65+%3D+H+*+%28%281%2Fy%2B1%2Fz%29%5E%28-1%29%2F%28%281%2Fy%2B1%2Fz%29%5E%28-1%29+%2Bx%29%29%3B++1.65+%3D+L+*+%28y%2F%28y+%2Bx%29%29%3B+x%3D+.715%3B+z%3D+2%3B+a%3D4.02%3B+b%3D3.9%3B+y+%3D+a+%2B+b%3B+1.65+%3D+T*b%2F%28a%2Bb%2Bx%29%3B)
 * INQ3.6-24x44T module mounts to Molex 5034800600 FPC connectors. **Laser scribed fold lines are required for folding tabs and mounting PV on the backside of the PCB. 
 
 
