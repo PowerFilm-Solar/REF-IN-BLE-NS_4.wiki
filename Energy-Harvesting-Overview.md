@@ -28,7 +28,7 @@ Benefits of the AEM10941:
 C-Charger
 - Uses only low cost discrete and passive components (16 parts total).
 - Overvoltage charge termination (3.6V default).
-- Undervoltage load disconnect with hysteresis (Default 2V, 2.4V hysteresis).
+- Undervoltage load disconnect with hysteresis (Default 1.8V, 2.4V hysteresis).
 - 1.2uA quiescent current.
 - Greater than 90% power efficiency using low voltage drop input diode. 
 
