@@ -61,7 +61,7 @@ The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10
 ### Notes on C-Charger circuit (Mini design only)
 
 * C-Charger manages power delivered to the storage capacitors and the load (nRF module) using comparator logic and switching FETs. 
-*1.2uA quiescent current and >90% overall power PV to load power efficiency.
+* 1.2uA quiescent current and >90% overall power PV to load power efficiency.
 * Solar energy charges storage element directly through diode D1 and pulled down through Q1 to terminate charging. 
 * The load (nRF module) is power directly from the storage caps through Q2 and is disconnected when system energy is depleted. 
 * By default, from cold start the load is not connected until the storage capacitors are charged to 2.4V. 
