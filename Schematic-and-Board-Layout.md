@@ -53,6 +53,11 @@ The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10
 * 0603 external components
 * Resistor attached to ADC to provide a way to measure VDD
 
+### Notes on Mini design
+* INQ3.6-24x44T module mounts to Molex 5034800600 FPC connectors. 
+* Mini design will operate Blinky, Beacon, and HRM examples in a 200 lux indoor environment. 
+* Dual sided tape or glue dots can be used to mount PV. **Laser scribed fold lines are required for folding tabs and mounting PV on the backside of the PCB. 
+
 ### Notes on C-Charger circuit (Mini design only)
 
 * C-Charger manages power delivered to the storage capacitors and the load (nRF module) using comparator logic and switching FETs. 
@@ -69,9 +74,6 @@ The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10
   * H -- When charging, storage capacitor voltage where Q2 is turned ON and the load is connected. (2.4V default)
   * T -- Storage capacitor voltage where Q1 is turned ON and solar charging is terminated. 
   * WolframAlpha link to default configuration solution -- (https://www.wolframalpha.com/input/?i=1.65+%3D+H+*+%28%281%2Fy%2B1%2Fz%29%5E%28-1%29%2F%28%281%2Fy%2B1%2Fz%29%5E%28-1%29+%2Bx%29%29%3B++1.65+%3D+L+*+%28y%2F%28y+%2Bx%29%29%3B+x%3D+.715%3B+z%3D+2%3B+a%3D4.02%3B+b%3D3.9%3B+y+%3D+a+%2B+b%3B+1.65+%3D+T*b%2F%28a%2Bb%2Bx%29%3B)
-
-
-* INQ3.6-24x44T module mounts to Molex 5034800600 FPC connectors. **Laser scribed fold lines are required for folding tabs and mounting PV on the backside of the PCB. 
 
 
 ## Changing the default configuration (Rigid board only)
