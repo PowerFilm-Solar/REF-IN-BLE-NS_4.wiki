@@ -1,4 +1,4 @@
-<img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Getting%20Started/BLE_Reference_Designs.jpg"
+<img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/BLE_Reference_Designs.jpg"
      alt="BLE_Reference_Designs"
      width= 100% />
 
