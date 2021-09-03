@@ -1,6 +1,6 @@
 <img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/BLE_Reference_Designs.jpg"
      alt="BLE_Reference_Designs"
-     width= 100% />
+     width= 80% />
 
 ## Welcome to the REF-IN-BLE-NS_4 wiki!
 
