@@ -16,7 +16,7 @@ Benefits of the LL200-2.4-37 and INQ3.6-24x44T:
 Benefits of the AEM10941:
 - Dynamic fast MPPT input with low voltage boost converter with up to 95% efficiency.
 - High efficient cold start functionality. 
-- Control module for powering devices directly from the storage element.
+- LDO Bypass circuit for powering devices directly from the storage element.
 - Regulated LDO power output between 1.2 and 3.3V (selectable/adjustable).
 - Dual cell supercapacitor balancing circuit.
 - Primary battery backup.
