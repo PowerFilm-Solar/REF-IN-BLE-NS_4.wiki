@@ -71,8 +71,8 @@ The REF-IN-BLE-NS has three main building blocks to its design: the E-peas AEM10
   * 1.65 = H * ((1/y+1/z)^(-1)/((1/y+1/z)^(-1) +x));
   * 1.65 = L * (y/(y +x));
   * 1.65 = T*b/(a+b+x);
-  * L -- When discharging, storage capacitor voltage where Q2 is turned OFF and the load is disconnected. (1.8V default)
-  * H -- When charging, storage capacitor voltage where Q2 is turned ON and the load is connected. (2.4V default)
+  * L -- When storage capacitors are discharging, voltage where Q2 is turned OFF and the load is disconnected. (1.8V default)
+  * H -- When storage capacitors are charging, voltage where Q2 is turned ON and the load is connected. (2.4V default)
   * T -- Storage capacitor voltage where Q1 is turned ON and solar charging is terminated. 
   * WolframAlpha link to default configuration solution -- (https://www.wolframalpha.com/input/?i=1.65+%3D+H+*+%28%281%2Fy%2B1%2Fz%29%5E%28-1%29%2F%28%281%2Fy%2B1%2Fz%29%5E%28-1%29+%2Bx%29%29%3B++1.65+%3D+L+*+%28y%2F%28y+%2Bx%29%29%3B+x%3D+.715%3B+z%3D+2%3B+a%3D4.02%3B+b%3D3.9%3B+y+%3D+a+%2B+b%3B+1.65+%3D+T*b%2F%28a%2Bb%2Bx%29%3B)
 
