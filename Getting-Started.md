@@ -12,7 +12,7 @@ What you will need:
    <img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Getting%20Started/Real_Programming_Wire_Diagram.jpg"
      alt="Programming wire diagram"
      width= 500px />
-<img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Getting%20Started/top vdd and ground.png"
+<img src="https://github.com/PowerFilm-Solar/REF-IN-BLE-NS_4/blob/main/Wiki%20Photos/Getting%20Started/top_vdd_ground.png"
      alt="Programming wire diagram"
      width= 500px />
 </p>
